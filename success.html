@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buchungsbestätigung – LockShockEvents</title>
+<style>
+  /* Grundlayout */
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #d4af37;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #111;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  header img {
+    max-width: 150px;
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #d4af37;
+    padding-bottom: 5px;
+  }
+
+  .box {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .label {
+    font-weight: bold;
+  }
+
+  .value {
+    text-align: right;
+  }
+
+  footer {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  button.print-btn {
+    background-color: #d4af37;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  button.print-btn:hover {
+    background-color: #b5932f;
+  }
+
+  @media print {
+    button.print-btn {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="images/LSE-Logo.JPG" alt="LockShockEvents Logo">
+      <h1>Buchungsbestätigung ✅</h1>
+    </header>
+
+    <div class="box">
+      <h2>Eventinformationen</h2>
+      <div class="row"><span class="label">Event:</span><span class="value" id="event-name"></span></div>
+      <div class="row"><span class="label">Datum:</span><span class="value" id="event-date"></span></div>
+      <div class="row"><span class="label">Ordernummer:</span><span class="value" id="order-number"></span></div>
+    </div>
+
+    <div class="box">
+      <h2>Teilnehmer & Ticket</h2>
+      <div class="row"><span class="label">Tickettyp:</span><span class="value" id="ticket-type"></span></div>
+      <div class="row"><span class="label">Schlafplatz:</span><span class="value" id="sleep-info"></span></div>
+      <div class="row"><span class="label">JoyClub Benutzer:</span><span class="value" id="email"></span></div>
+    </div>
+
+    <div class="box">
+      <h2>Zahlungsdetails</h2>
+      <div class="row"><span class="label">Gesamtpreis:</span><span class="value" id="total-price"></span></div>
+      <div class="row"><span class="label">Restzahlung vor Ort:</span><span class="value" id="rest-amount"></span></div>
+      <div class="row"><span class="label">Hinweis:</span><span class="value" id="notes"></span></div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">Drucken / PDF speichern</button>
+
+    <footer>
+      LockShockEvents – Kinky Nights. Curated Right.<br>
+      Diese Buchungsbestätigung dient als offizieller Nachweis deiner Teilnahme.
+    </footer>
+  </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const orderNumber = new URLSearchParams(window.location.search).get("order_number");
+    if (!orderNumber) return;
+
+    document.getElementById("order-number").textContent = orderNumber;
+
+    try {
+      const res = await fetch(`http://localhost:5001/api/bookings/order/${orderNumber}`);
+      const booking = await res.json();
+
+      if (booking.error) {
+        document.getElementById("event-name").textContent = "Fehler: Buchung nicht gefunden";
+        return;
+      }
+
+      document.getElementById("event-name").textContent = booking.eventName || "Unbekannt";
+      document.getElementById("event-date").textContent = booking.eventDate ? new Date(booking.eventDate).toLocaleDateString("de-DE") : "-";
+      document.getElementById("ticket-type").textContent = booking.ticketType || "-";
+      document.getElementById("sleep-info").textContent = booking.sleep ? "Ja" : "Nein";
+      document.getElementById("email").textContent = booking.joyClub || "-";
+      document.getElementById("total-price").textContent = booking.totalPrice ? booking.totalPrice.toFixed(2) + " €" : "-";
+      document.getElementById("rest-amount").textContent = booking.restAmount ? booking.restAmount.toFixed(2) + " €" : "0 €";
+      document.getElementById("notes").textContent = booking.notes || "-";
+
+    } catch (err) {
+      console.error(err);
+      document.getElementById("event-name").textContent = "Fehler beim Laden der Buchung!";
+    }
+  });
+</script>
+
+</body>
+</html>

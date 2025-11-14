@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LockShockEvents – Buchung Abgebrochen</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Spezifisches Styling für Cancel-Seite */
+  body {
+    background: radial-gradient(circle at top, #0b0b0b 0%, #000 100%);
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 36px;
+    background: linear-gradient(180deg, #111 0%, #0b0b0b 100%);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    color: #f33;
+    margin-bottom: 24px;
+    text-shadow: 0 0 8px #f33aa0;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    background: rgba(20,20,20,0.6);
+    padding: 16px;
+    border-radius: var(--radius);
+  }
+
+  .summary .book {
+    margin-top: 24px;
+    background: linear-gradient(180deg, #a1742b, var(--gold));
+    color: #111;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .summary .book:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(212,175,55,0.4);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>LockShockEvents</h1>
+    <h2>Buchung Abgebrochen ❌</h2>
+  </header>
+
+  <p>
+    Du hast den Buchungsvorgang abgebrochen oder die Zahlung nicht abgeschlossen.<br>
+    Keine Sorge – du kannst jederzeit erneut buchen.
+  </p>
+
+  <div class="summary">
+    <button class="book" onclick="window.location.href='/index.html'">⬅️ Zur Ticketbuchung zurück</button>
+  </div>
+</div>
+</body>
+</html>

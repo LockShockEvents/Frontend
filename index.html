@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LockShockEvents Ticketbuchung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>LockShockEvents</h1>
+    <h1 id="event-title">Lade Eventname…</h1>
+    <h2 id="event-date">Lade Eventdatum…</h2>
+  </header>
+
+  <!-- Hidden Input für Event-ID -->
+  <input type="hidden" id="eventId" value="6915e63fb49f0c3793754017">
+
+  <!-- Tickets -->
+  <div class="ticket-row">
+    <div class="ticket" data-type="couple">
+      <div class="icon">⚤</div>
+      <div class="title">Couple</div>
+      <div class="counter" id="c-couple">0</div>
+      <div class="price" id="p-couple">0 €</div>
+    </div>
+    <div class="ticket" data-type="lady">
+      <div class="icon">♀</div>
+      <div class="title">Lady</div>
+      <div class="counter" id="c-lady">0</div>
+      <div class="price" id="p-lady">0 €</div>
+    </div>
+    <div class="ticket" data-type="gent">
+      <div class="icon">♂</div>
+      <div class="title">Gentleman</div>
+      <div class="counter" id="c-gent">0</div>
+      <div class="price" id="p-gent">0 €</div>
+    </div>
+  </div>
+
+  <!-- Schlafplatz -->
+  <div class="sleep-btn" id="sleepBtn">
+    <div class="sleep-title">Schlafplatz buchen</div>
+    <div class="optional">(optional)</div>
+    <div class="sleep-counter" id="sleep-count">0</div>
+    <div class="sleep-price" id="sleep-price">0 €</div>
+  </div>
+
+  <!-- Zahlungsoptionen -->
+  <div class="pay-row">
+    <div class="pay-btn" data-percent="50">50% Anzahlung <small>Restzahlung vor Ort*</small></div>
+    <div class="pay-btn" data-percent="100">100% Zahlung <small id="discount-text">10%</small> Rabatt**</div>
+  </div>
+
+  <!-- Teilnehmerdaten -->
+  <div class="inputs">
+    <input type="email" id="email" placeholder="E-Mail">
+    <input type="text" id="joy" placeholder="Joy-Club Benutzername">
+  </div>
+
+  <!-- Zusammenfassung & Buchung -->
+  <div class="summary">
+    <div class="total" id="total">—</div>
+    <button class="book" id="bookBtn">JETZT BUCHEN & BEZAHLEN</button>
+    <div id="error-msg" style="color:red;margin-top:8px;"></div>
+  </div>
+
+  <!-- Zahlungsbedingungen -->
+  <div class="terms">
+    🔐 Zahlungsbedingungen – Sicher dabei mit deiner Vorkasse<br>
+    🔸 50 % Anzahlung bei Anmeldung: Euer Platz wird nach Eingang der Anzahlung fest reserviert. Restzahlung am Eventtag in bar.<br>
+    🔸 100 % Vorkasse bei Anmeldung: Wer den Gesamtbetrag direkt überweist, erhält 10% Rabatt.<br>
+    ❗ Stornierung & Nichterscheinen: Bis 8 Tage vorher 80% Rückerstattung, ab 7 Tage vorher 50% / 50%, am Eventtag keine Rückerstattung.
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
